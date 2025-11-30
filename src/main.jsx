@@ -7,6 +7,36 @@ import { CartProvider } from "./context/CartContext";
 import { ProductProvider } from "./context/ProductContext";
 import AppRoutes from "./components/AppRoutes";
 
+// Suppress specific MUI Grid migration warnings in development console
+if (typeof window !== 'undefined' && import.meta.env.DEV) {
+  const suppressed = [
+    /MUI Grid: The `item` prop has been removed/,
+    /MUI Grid: The `xs` prop has been removed/,
+    /MUI Grid: The `sm` prop has been removed/,
+    /MUI Grid: The `md` prop has been removed/
+  ];
+
+  const _warn = console.warn.bind(console);
+  console.warn = (...args) => {
+    try {
+      if (typeof args[0] === 'string' && suppressed.some((r) => r.test(args[0]))) return;
+    } catch {
+      // ignore
+    }
+    _warn(...args);
+  };
+
+  const _error = console.error.bind(console);
+  console.error = (...args) => {
+    try {
+      if (typeof args[0] === 'string' && suppressed.some((r) => r.test(args[0]))) return;
+    } catch {
+      // ignore
+    }
+    _error(...args);
+  };
+}
+
 const theme = createTheme({
   palette: {
     primary: {

@@ -31,13 +31,36 @@ export const AuthProvider = ({ children }) => {
     setLoading(false);
   }, []);
 
+  // Helper: load persisted users (registered by users) from localStorage
+  const loadPersistedUsers = () => {
+    try {
+      const raw = localStorage.getItem('handloomhub_users');
+      if (!raw) return [];
+      return JSON.parse(raw);
+    } catch {
+      return [];
+    }
+  };
+
+  // Save persisted users
+  const savePersistedUsers = (persisted) => {
+    try {
+      localStorage.setItem('handloomhub_users', JSON.stringify(persisted));
+    } catch {
+      // ignore
+    }
+  };
+
   const login = async (email, password) => {
     setLoading(true);
-    
+
     return new Promise((resolve, reject) => {
       setTimeout(() => {
-        const foundUser = users.find(u => u.email === email && u.password === password);
-        
+        const persisted = loadPersistedUsers();
+        const allUsers = [...users, ...persisted];
+
+        const foundUser = allUsers.find(u => u.email === email && u.password === password);
+
         if (foundUser) {
           const userData = { ...foundUser };
           delete userData.password; // Don't store password
@@ -47,9 +70,48 @@ export const AuthProvider = ({ children }) => {
         } else {
           reject(new Error('Invalid email or password'));
         }
-        
+
         setLoading(false);
-      }, 1000);
+      }, 800);
+    });
+  };
+
+  // Register a new user and persist to localStorage (simple demo implementation)
+  const register = async ({ fullName, email, password, role }) => {
+    setLoading(true);
+
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        const persisted = loadPersistedUsers();
+        const allUsers = [...users, ...persisted];
+
+        // Check if email already exists
+        const exists = allUsers.some(u => u.email === email);
+        if (exists) {
+          setLoading(false);
+          reject(new Error('Email already registered'));
+          return;
+        }
+
+        const newUser = {
+          id: Date.now(),
+          email,
+          password,
+          role,
+          name: fullName || email.split('@')[0]
+        };
+
+        const newPersisted = [...persisted, newUser];
+        savePersistedUsers(newPersisted);
+
+        const userData = { ...newUser };
+        delete userData.password;
+        setUser(userData);
+        localStorage.setItem('handloomhub_user', JSON.stringify(userData));
+
+        setLoading(false);
+        resolve(userData);
+      }, 800);
     });
   };
 
@@ -61,6 +123,7 @@ export const AuthProvider = ({ children }) => {
   const value = {
     user,
     login,
+    register,
     logout,
     loading
   };

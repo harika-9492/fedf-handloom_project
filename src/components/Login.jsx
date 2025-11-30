@@ -31,7 +31,7 @@ const Login = () => {
     try {
       await login(formData.email, formData.password);
       navigate("/dashboard"); // This will auto-redirect based on role
-    } catch (err) {
+    } catch {
       setError("Invalid email or password");
     }
   };

@@ -4,7 +4,7 @@ const CartContext = createContext();
 
 const cartReducer = (state, action) => {
   switch (action.type) {
-    case 'ADD_TO_CART':
+    case 'ADD_TO_CART': {
       const existingItem = state.cartItems.find(item => item.id === action.payload.id);
       if (existingItem) {
         return {
@@ -20,6 +20,7 @@ const cartReducer = (state, action) => {
         ...state,
         cartItems: [...state.cartItems, { ...action.payload, quantity: 1 }]
       };
+    }
 
     case 'REMOVE_FROM_CART':
       return {

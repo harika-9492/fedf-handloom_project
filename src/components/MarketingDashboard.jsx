@@ -40,7 +40,7 @@ import {
 } from '@mui/icons-material';
 
 const MarketingDashboard = () => {
-  const { user, logout } = useAuth();
+  const { user: _user, logout } = useAuth();
   const { newProducts, approvedProducts, getUnreadNotifications } = useProducts();
 
   const navigate = useNavigate();

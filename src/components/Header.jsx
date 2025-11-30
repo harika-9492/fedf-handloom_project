@@ -24,7 +24,7 @@ import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 
 const Header = ({ searchTerm, setSearchTerm, onCartClick, onWishlistClick }) => {
-  const { user, logout } = useAuth();
+  const { user: _user, logout } = useAuth();
   const { getCartItemsCount, wishlist } = useCart();
   const navigate = useNavigate();
 

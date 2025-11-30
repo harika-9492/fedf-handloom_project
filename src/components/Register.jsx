@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import {
   Box,
   Container,
@@ -28,6 +29,7 @@ const Register = () => {
   const [passwordError, setPasswordError] = useState("");
 
   const navigate = useNavigate();
+  const { register, loading } = useAuth();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -79,13 +81,19 @@ const Register = () => {
     // Clear any previous errors
     setError("");
     setPasswordError("");
-
-    // Navigate to the selected role's dashboard
-    if (formData.role) {
-      navigate(`/${formData.role}`);
-    } else {
-      navigate("/buyer");
-    }
+    // Register the user (demo: persisted to localStorage) and navigate to dashboard
+    register({
+      fullName: formData.fullName,
+      email: formData.email,
+      password: formData.password,
+      role: formData.role,
+    })
+      .then(() => {
+        navigate("/dashboard");
+      })
+      .catch((err) => {
+        setError(err.message || "Registration failed");
+      });
   };
 
   return (
@@ -163,6 +171,7 @@ const Register = () => {
                 required
                 error={!!passwordError}
                 helperText={passwordError}
+                disabled={loading}
               />
               <TextField
                 fullWidth
@@ -174,6 +183,8 @@ const Register = () => {
                 margin="normal"
                 required
                 error={!!passwordError}
+                helperText={passwordError}
+                disabled={loading}
               />
               <Button
                 type="submit"
@@ -181,7 +192,7 @@ const Register = () => {
                 variant="contained"
                 size="large"
                 sx={{ mt: 3, mb: 2, py: 1.5 }}
-                disabled={!!passwordError || !formData.role}
+                disabled={!!passwordError || !formData.role || loading}
               >
                 Create Account
               </Button>
