@@ -1,219 +1,180 @@
-import React from 'react';
+import React from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   Box,
-  Card,
-  CardMedia,
-  CardContent,
+  Container,
+  Grid,
   Typography,
   Button,
   Chip,
   Rating,
-  Grid,
-} from '@mui/material';
-import { AddShoppingCart, Favorite, ArrowBack } from '@mui/icons-material';
-import { useCart } from '../context/CartContext';
-import ArtisanInfo from './ArtisanInfo';
+} from "@mui/material";
+import { ShoppingCart as ShoppingCartIcon } from "@mui/icons-material";
+import { useCart } from "../context/CartContext";
 
-// Add the same generateProductImage function here
-const generateProductImage = (productId, productName) => {
-  const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#43e97b', '#38f9d7'];
-  const color = colors[productId % colors.length];
-  
-  const svg = `
-    <svg width="400" height="500" xmlns="http://www.w3.org/2000/svg">
-      <rect width="100%" height="100%" fill="${color}"/>
-      <text x="50%" y="50%" text-anchor="middle" dy="0.3em" fill="white" font-family="Arial, sans-serif" font-size="16" font-weight="bold">
-        ${productName}
-      </text>
-      <text x="50%" y="65%" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="12" opacity="0.8">
-        Handloom Product
-      </text>
-    </svg>
-  `;
-  
-  return `data:image/svg+xml;base64,${btoa(svg)}`;
-};
+const ProductDetail = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { addToCart } = useCart();
 
-const ProductDetail = ({ product, onBack }) => {
-  const { addToCart, addToWishlist, isInWishlist } = useCart();
+  const product = location.state?.product;
 
-  if (!product) return null;
+  if (!product) {
+    return (
+      <Container sx={{ py: 4 }}>
+        <Typography variant="h6" gutterBottom>
+          Product not found
+        </Typography>
+        <Button variant="contained" onClick={() => navigate(-1)}>
+          Go Back
+        </Button>
+      </Container>
+    );
+  }
 
-  // Debug artisan data
-  console.log('Product Detail - Artisan Data:', product.artisan);
-  console.log('Artisan Type:', typeof product.artisan);
+  // 🔹 Debug logs you mentioned:
+  console.log("Product Detail - Artisan Data:", product.artisan);
+  console.log("Artisan Type:", typeof product.artisan);
+
+  // 🔹 Normalize price for cart (we can keep the formatted version for UI)
+  const getNumericPrice = () => {
+    const raw = product.price;
+    if (typeof raw === "number") return raw;
+    if (typeof raw === "string") {
+      const n = parseInt(raw.replace(/[^\d]/g, ""), 10);
+      return isNaN(n) ? 0 : n;
+    }
+    if (typeof raw === "object" && raw !== null) {
+      const fromObj =
+        raw.amount ??
+        raw.value ??
+        raw.price ??
+        null;
+      if (typeof fromObj === "number") return fromObj;
+      if (typeof fromObj === "string") {
+        const n = parseInt(fromObj.replace(/[^\d]/g, ""), 10);
+        return isNaN(n) ? 0 : n;
+      }
+    }
+    return 0;
+  };
+
+  const handleAddToCart = () => {
+    const numericPrice = getNumericPrice();
+
+    addToCart({
+      id: product.id,
+      name: product.name,
+      // store as number – CartContext can handle number or string
+      price: numericPrice,
+      image: product.image || product.images?.[0],
+      artisan: product.artisan,
+      category: product.category,
+    });
+  };
 
   return (
-    <Card>
-      <CardContent>
-        {/* Back Button */}
-        <Button 
-          startIcon={<ArrowBack />} 
-          onClick={onBack}
-          sx={{ mb: 3 }}
-        >
-          Back to Products
-        </Button>
-
+    <Box sx={{ backgroundColor: "#fafafa", minHeight: "100vh", py: 4 }}>
+      <Container maxWidth="md">
         <Grid container spacing={4}>
-          {/* Product Image */}
-          <Grid size={{ xs: 12, md: 6 }}>
-            <CardMedia
-              component="img"
-              height="400"
-              image={product.images?.[0] || generateProductImage(product.id, product.name)}
-              alt={product.name}
-              sx={{ 
-                width: '100%',
-                height: 400,
-                objectFit: 'contain',
-                borderRadius: 2,
-                backgroundColor: 'grey.50'
+          <Grid item xs={12} md={6}>
+            <Box
+              sx={{
+                borderRadius: 3,
+                overflow: "hidden",
+                boxShadow: "0 8px 24px rgba(0,0,0,0.15)",
               }}
-              onError={(e) => {
-                e.target.src = generateProductImage(product.id, product.name);
-              }}
-            />
+            >
+              <img
+                src={product.image || product.images?.[0]}
+                alt={product.name}
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              />
+            </Box>
           </Grid>
 
-          {/* Product Details */}
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Typography variant="h4" gutterBottom fontWeight="bold">
+          <Grid item xs={12} md={6}>
+            <Typography variant="h4" sx={{ fontWeight: 700, mb: 1 }}>
               {product.name}
             </Typography>
-            
-            {/* FIXED: Handle both string and object artisan data */}
-            <Typography variant="h6" color="text.secondary" gutterBottom>
-              By {typeof product.artisan === 'string' ? product.artisan : product.artisan?.name}
-            </Typography>
 
-            {/* Rating */}
-            <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-              <Rating value={product.rating} precision={0.1} size="large" readOnly />
-              <Typography variant="body1" color="text.secondary" sx={{ ml: 2 }}>
-                ({product.reviews} reviews)
-              </Typography>
-            </Box>
-
-            {/* Price */}
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 3 }}>
-              <Typography variant="h3" color="primary.main" fontWeight="bold">
-                {product.price}
-              </Typography>
-              {product.originalPrice && (
-                <Typography variant="h5" color="text.secondary" sx={{ textDecoration: 'line-through' }}>
-                  {product.originalPrice}
-                </Typography>
+            <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+              {product.rating && (
+                <>
+                  <Rating
+                    value={product.rating}
+                    precision={0.1}
+                    readOnly
+                    size="small"
+                  />
+                  <Typography variant="body2" sx={{ ml: 1 }}>
+                    {product.rating.toFixed(1)} ({product.reviews || 0} reviews)
+                  </Typography>
+                </>
               )}
             </Box>
 
-            {/* Category */}
-            <Chip 
-              label={product.category} 
-              color="primary" 
-              variant="filled"
-              sx={{ mb: 3 }}
-            />
-
-            {/* Description */}
-            <Typography variant="body1" paragraph sx={{ mb: 3 }}>
-              {product.description}
+            <Typography
+              variant="h5"
+              sx={{ fontWeight: 700, color: "#e65100", mb: 2 }}
+            >
+              {typeof product.price === "string"
+                ? product.price
+                : `₹${getNumericPrice()}`}
             </Typography>
 
-            {/* Artisan Information - Only show if artisan exists */}
-            {product.artisan && (
-              <Box sx={{ mb: 4 }}>
-                <Typography variant="h6" gutterBottom sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                  👨‍🎨 Crafted by Artisan
-                </Typography>
-                <ArtisanInfo artisan={product.artisan} />
-              </Box>
+            <Box sx={{ mb: 2 }}>
+              {product.category && (
+                <Chip
+                  label={product.category}
+                  sx={{ mr: 1, mb: 1 }}
+                />
+              )}
+              {product.location && (
+                <Chip
+                  label={product.location}
+                  sx={{ mr: 1, mb: 1 }}
+                />
+              )}
+            </Box>
+
+            {product.description && (
+              <Typography variant="body1" sx={{ mb: 3 }}>
+                {product.description}
+              </Typography>
             )}
 
-            {/* Craftsmanship Details - Only show if data exists */}
-            {(product.craftsmanship || product.materials || product.timeToCreate) && (
-              <Box sx={{ mb: 4 }}>
-                <Typography variant="h6" gutterBottom>
-                  🛠️ Craftsmanship Details
-                </Typography>
-                <Grid container spacing={2}>
-                  {product.craftsmanship && (
-                    <Grid size={{ xs: 12, sm: 6 }}>
-                      <Typography variant="body2" color="text.secondary">
-                        <strong>Technique:</strong> {product.craftsmanship}
-                      </Typography>
-                    </Grid>
-                  )}
-                  {product.materials && product.materials.length > 0 && (
-                    <Grid size={{ xs: 12, sm: 6 }}>
-                      <Typography variant="body2" color="text.secondary">
-                        <strong>Materials:</strong> {product.materials.join(', ')}
-                      </Typography>
-                    </Grid>
-                  )}
-                  {product.timeToCreate && (
-                    <Grid size={{ xs: 12, sm: 6 }}>
-                      <Typography variant="body2" color="text.secondary">
-                        <strong>Creation Time:</strong> {product.timeToCreate}
-                      </Typography>
-                    </Grid>
-                  )}
-                </Grid>
-              </Box>
+            <Typography variant="body2" sx={{ mb: 1 }}>
+              Artisan:{" "}
+              <strong>
+                {typeof product.artisan === "object"
+                  ? product.artisan.name || JSON.stringify(product.artisan)
+                  : product.artisan || "Unknown"}
+              </strong>
+            </Typography>
+
+            {product.deliveryTime && (
+              <Typography variant="body2" sx={{ mb: 3 }}>
+                Estimated Delivery:{" "}
+                <strong>{product.deliveryTime}</strong>
+              </Typography>
             )}
 
-            {/* Features */}
-            <Box sx={{ mb: 4 }}>
-              <Typography variant="h6" gutterBottom>
-                Features:
-              </Typography>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-                {product.features?.map((feature, index) => (
-                  <Chip 
-                    key={index}
-                    label={feature} 
-                    color="secondary" 
-                    variant="outlined"
-                  />
-                ))}
-              </Box>
-            </Box>
-
-            {/* Delivery Info */}
-            <Box sx={{ mb: 4 }}>
-              <Typography variant="body2" color="text.secondary">
-                🚚 Delivery: {product.deliveryTime}
-              </Typography>
-              <Typography variant="body2" color={product.inStock ? "success.main" : "error.main"}>
-                {product.inStock ? "✅ In Stock" : "❌ Out of Stock"}
-              </Typography>
-            </Box>
-
-            {/* Action Buttons */}
-            <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
-              <Button 
-                variant="contained" 
-                size="large"
-                startIcon={<AddShoppingCart />}
-                onClick={() => addToCart(product)}
-                disabled={!product.inStock}
-                sx={{ flex: 1, minWidth: 200 }}
-              >
-                Add to Cart
-              </Button>
-              <Button 
-                variant="outlined" 
-                size="large"
-                color={isInWishlist(product.id) ? "error" : "primary"}
-                onClick={() => addToWishlist(product)}
-              >
-                <Favorite />
-              </Button>
-            </Box>
+            <Button
+              variant="contained"
+              startIcon={<ShoppingCartIcon />}
+              onClick={handleAddToCart}
+              sx={{
+                background:
+                  "linear-gradient(135deg, #ff7043, #f4511e, #d84315)",
+              }}
+            >
+              Add to Cart
+            </Button>
           </Grid>
         </Grid>
-      </CardContent>
-    </Card>
+      </Container>
+    </Box>
   );
 };
 

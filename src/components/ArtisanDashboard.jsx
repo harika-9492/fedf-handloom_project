@@ -96,11 +96,11 @@ import {
   WorkspacePremium
 } from "@mui/icons-material";
 
-// Custom CSS styles
+// Custom CSS styles with Orange Theme
 const styles = `
 .hl-artisan-root {
   font-family: 'Inter', 'Roboto', sans-serif;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 50%, #ffcc80 100%);
   min-height: 100vh;
 }
 
@@ -114,6 +114,7 @@ const styles = `
   border-radius: 16px;
   overflow: hidden;
   position: relative;
+  background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
 }
 
 .hl-stats-grid .MuiCard-root::before {
@@ -123,37 +124,37 @@ const styles = `
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #667eea, #764ba2);
+  background: linear-gradient(90deg, #ff6b35, #ff8e53, #ffab40);
 }
 
 .hl-stats-grid .MuiCard-root:nth-child(2)::before {
-  background: linear-gradient(90deg, #f093fb, #f5576c);
+  background: linear-gradient(90deg, #ff8e53, #ffab40, #ffb74d);
 }
 
 .hl-stats-grid .MuiCard-root:nth-child(3)::before {
-  background: linear-gradient(90deg, #4facfe, #00f2fe);
+  background: linear-gradient(90deg, #ffab40, #ffb74d, #ffcc80);
 }
 
 .hl-stats-grid .MuiCard-root:nth-child(4)::before {
-  background: linear-gradient(90deg, #43e97b, #38f9d7);
+  background: linear-gradient(90deg, #ffb74d, #ffcc80, #ffe0b2);
 }
 
 .hl-stats-grid .MuiCard-root:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  box-shadow: 0 12px 40px rgba(255, 107, 53, 0.2);
 }
 
 .hl-card-title {
   font-size: 2rem !important;
   font-weight: 700 !important;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #ff6b35, #ff8e53, #ffab40);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .hl-sidebar {
-  background: linear-gradient(180deg, #2c3e50 0%, #3498db 100%);
+  background: linear-gradient(180deg, #ff6b35 0%, #ff8e53 50%, #ffab40 100%);
   color: white;
   border-radius: 0 20px 20px 0;
 }
@@ -170,19 +171,19 @@ const styles = `
 }
 
 .hl-sidebar-item.active {
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.3)) !important;
-  border-left: 4px solid #667eea;
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.3), rgba(255, 142, 83, 0.4)) !important;
+  border-left: 4px solid #ffffff;
 }
 
 .hl-data-table {
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(255, 107, 53, 0.1);
   background: white;
 }
 
 .hl-data-table .MuiTableHead-root {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8e53 100%);
 }
 
 .hl-data-table .MuiTableRow-head .MuiTableCell-head {
@@ -195,7 +196,7 @@ const styles = `
 .hl-product-image {
   border-radius: 12px;
   object-fit: cover;
-  border: 3px solid #f8f9fa;
+  border: 3px solid #fff3e0;
   transition: transform 0.3s ease;
 }
 
@@ -217,7 +218,7 @@ const styles = `
 }
 
 .hl-quick-action-card {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8e53 45%, #ffab40 100%);
   color: white;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -238,27 +239,27 @@ const styles = `
 
 .hl-quick-action-card:hover {
   transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+  box-shadow: 0 12px 30px rgba(255, 107, 53, 0.3);
 }
 
 .hl-upload-area {
-  border: 3px dashed #667eea;
+  border: 3px dashed #ff6b35;
   border-radius: 16px;
   padding: 40px 20px;
   text-align: center;
-  background: rgba(102, 126, 234, 0.05);
+  background: rgba(255, 107, 53, 0.05);
   transition: all 0.3s ease;
   cursor: pointer;
 }
 
 .hl-upload-area:hover {
-  background: rgba(102, 126, 234, 0.1);
-  border-color: #764ba2;
+  background: rgba(255, 107, 53, 0.1);
+  border-color: #ff8e53;
 }
 
 .hl-upload-area.drag-over {
-  background: rgba(102, 126, 234, 0.2);
-  border-color: #5a6fd8;
+  background: rgba(255, 107, 53, 0.2);
+  border-color: #ff6b35;
   transform: scale(1.02);
 }
 
@@ -266,20 +267,20 @@ const styles = `
   background: white;
   border-radius: 16px;
   padding: 24px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-  border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.08);
+  border: 1px solid #ffe0b2;
   transition: all 0.3s ease;
 }
 
 .hl-metric-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.15);
 }
 
 .hl-metric-value {
   font-size: 2.5rem !important;
   font-weight: 700 !important;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #ff6b35, #ff8e53, #ffab40);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -289,25 +290,29 @@ const styles = `
   background: white;
   border-radius: 16px;
   padding: 24px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-  border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.08);
+  border: 1px solid #ffe0b2;
 }
 
 .hl-search-box {
   background: white;
   border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 10px rgba(255, 107, 53, 0.1);
   transition: all 0.3s ease;
+  border: 1px solid #ffe0b2;
 }
 
 .hl-search-box:focus-within {
-  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.2);
+  box-shadow: 0 4px 20px rgba(255, 107, 53, 0.2);
+  border-color: #ff6b35;
 }
 
 .hl-filter-chip {
   border-radius: 20px;
   font-weight: 500;
   transition: all 0.3s ease;
+  background: linear-gradient(135deg, #ff6b35, #ff8e53);
+  color: white;
 }
 
 .hl-filter-chip:hover {
@@ -322,17 +327,17 @@ const styles = `
 }
 
 .hl-notification-item.unread {
-  border-left-color: #667eea;
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), transparent);
+  border-left-color: #ff6b35;
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.05), transparent);
 }
 
 .hl-notification-item:hover {
-  background: #f5f5f5;
+  background: #fff3e0;
   transform: translateX(4px);
 }
 
 .hl-welcome-card {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8e53 45%, #ffab40 100%);
   color: white;
   border-radius: 20px;
   overflow: hidden;
@@ -352,7 +357,7 @@ const styles = `
 }
 
 .hl-performance-chart {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8e53 100%);
   border-radius: 16px;
   color: white;
   padding: 20px;
@@ -370,6 +375,83 @@ const styles = `
   background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M0 0h40v40H0V0zm1 1h38v38H1V1z'/%3E%3C/g%3E%3C/svg%3E");
 }
 
+/* Enhanced Form Styles */
+.hl-product-form {
+  padding: 8px !important;
+}
+
+.hl-form-section {
+  margin-bottom: 24px;
+  padding: 20px;
+  background: #fafafa;
+  border-radius: 12px;
+  border-left: 4px solid #ff6b35;
+}
+
+.hl-form-section-title {
+  font-weight: 600 !important;
+  margin-bottom: 16px !important;
+  color: #ff6b35;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hl-image-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.hl-image-preview {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+
+.hl-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hl-image-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(255, 107, 53, 0.9);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.hl-image-remove:hover {
+  background: #ff3d00;
+  transform: scale(1.1);
+}
+
+.hl-feature-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.hl-feature-input {
+  flex: 1;
+}
+
 @media (max-width: 768px) {
   .hl-artisan-main {
     margin-left: 0 !important;
@@ -382,6 +464,10 @@ const styles = `
   
   .hl-sidebar {
     border-radius: 0;
+  }
+  
+  .hl-image-previews {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -416,17 +502,17 @@ const styles = `
 }
 
 .hl-custom-scrollbar::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #fff3e0;
   border-radius: 10px;
 }
 
 .hl-custom-scrollbar::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #ff6b35, #ff8e53);
   border-radius: 10px;
 }
 
 .hl-custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #5a6fd8, #6a5191);
+  background: linear-gradient(135deg, #ff5722, #ff8e53);
 }
 `;
 
@@ -718,11 +804,11 @@ const ArtisanDashboard = () => {
   ];
 
   const categoryDistribution = [
-    { name: 'Sarees', count: 8, color: '#667eea' },
-    { name: 'Kurtas', count: 6, color: '#2196F3' },
-    { name: 'Dress Materials', count: 4, color: '#FF9800' },
-    { name: 'Accessories', count: 3, color: '#9C27B0' },
-    { name: 'Home Decor', count: 2, color: '#F44336' },
+    { name: 'Sarees', count: 8, color: '#ff6b35' },
+    { name: 'Kurtas', count: 6, color: '#ff8e53' },
+    { name: 'Dress Materials', count: 4, color: '#ffab40' },
+    { name: 'Accessories', count: 3, color: '#ffb74d' },
+    { name: 'Home Decor', count: 2, color: '#ffcc80' },
   ];
 
   // Export functionality
@@ -757,6 +843,335 @@ const ArtisanDashboard = () => {
 
   const unreadNotifications = getUnreadNotifications ? getUnreadNotifications() : [];
 
+  // Enhanced Product Form Component - FIXED HEADING STRUCTURE
+  const ProductForm = () => (
+    <Dialog 
+      open={showAddProduct} 
+      onClose={() => {
+        setShowAddProduct(false);
+        resetForm();
+      }}
+      maxWidth="lg"
+      fullWidth
+      PaperProps={{ sx: { borderRadius: 3, maxHeight: '90vh' } }}
+    >
+      {/* FIXED: Removed nested heading structure */}
+      <DialogTitle sx={{ 
+        pb: 1, 
+        background: 'linear-gradient(135deg, #ff6b35, #ff8e53)', 
+        color: 'white',
+        position: 'relative',
+        overflow: 'hidden'
+      }}>
+        <Box sx={{ position: 'relative', zIndex: 2 }}>
+          <Typography variant="h4" component="div" fontWeight="bold">
+            {editingProduct ? 'Edit Your Creation' : 'Add New Creation'}
+          </Typography>
+          <Typography variant="body1" component="div" sx={{ opacity: 0.9, mt: 1 }}>
+            {editingProduct ? 'Update your masterpiece details' : 'Share your handloom masterpiece with the world'}
+          </Typography>
+        </Box>
+        <Box sx={{
+          position: 'absolute',
+          top: 0,
+          right: 0,
+          width: '100%',
+          height: '100%',
+          background: 'radial-gradient(circle at top right, rgba(255,255,255,0.1) 0%, transparent 50%)',
+          zIndex: 1
+        }} />
+      </DialogTitle>
+      
+      <DialogContent className="hl-product-form hl-custom-scrollbar">
+        <Grid container spacing={3}>
+          {/* Image Upload Section */}
+          <Grid item xs={12}>
+            <Box className="hl-form-section">
+              <Typography variant="h6" component="h3" className="hl-form-section-title">
+                <CloudUpload /> Product Images ({imagePreviews.length}/5)
+              </Typography>
+              
+              <Box 
+                className={`hl-upload-area ${dragOver ? 'drag-over' : ''}`}
+                onDrop={handleDrop}
+                onDragOver={handleDragOver}
+                onDragLeave={handleDragLeave}
+                onClick={() => document.getElementById('image-upload').click()}
+              >
+                <CloudUpload sx={{ fontSize: 64, color: '#ff6b35', mb: 2 }} />
+                <Typography variant="h6" component="div" gutterBottom fontWeight="bold">
+                  Drag & Drop Your Images
+                </Typography>
+                <Typography variant="body2" component="div" gutterBottom color="text.secondary">
+                  or click to browse files from your computer
+                </Typography>
+                <Button 
+                  variant="contained" 
+                  component="label"
+                  startIcon={<CloudUpload />}
+                  onClick={(e) => e.stopPropagation()}
+                  sx={{ 
+                    mt: 2,
+                    background: 'linear-gradient(135deg, #ff6b35, #ff8e53)',
+                    borderRadius: 2,
+                    px: 3,
+                    '&:hover': {
+                      background: 'linear-gradient(135deg, #ff8e53, #ffab40)'
+                    }
+                  }}
+                >
+                  Choose Images
+                  <input
+                    id="image-upload"
+                    type="file"
+                    hidden
+                    multiple
+                    accept="image/*"
+                    onChange={handleImageUpload}
+                  />
+                </Button>
+                <Typography variant="caption" component="div" color="text.secondary" sx={{ display: 'block', mt: 2 }}>
+                  Supports: JPEG, PNG, WebP • Maximum 5 images • Max 5MB each
+                </Typography>
+              </Box>
+
+              {/* Image Previews */}
+              {imagePreviews.length > 0 && (
+                <Box sx={{ mt: 3 }}>
+                  <Typography variant="subtitle1" component="h4" gutterBottom fontWeight="bold">
+                    Selected Images:
+                  </Typography>
+                  <Box className="hl-image-previews">
+                    {imagePreviews.map((preview, index) => (
+                      <Box key={index} className="hl-image-preview">
+                        <img src={preview} alt={`Preview ${index + 1}`} />
+                        <button 
+                          className="hl-image-remove"
+                          onClick={() => removeImage(index)}
+                        >
+                          ×
+                        </button>
+                      </Box>
+                    ))}
+                  </Box>
+                </Box>
+              )}
+            </Box>
+          </Grid>
+
+          {/* Basic Information Section */}
+          <Grid item xs={12} md={6}>
+            <Box className="hl-form-section">
+              <Typography variant="h6" component="h3" className="hl-form-section-title">
+                <Inventory /> Basic Information
+              </Typography>
+              
+              <TextField
+                fullWidth
+                label="Product Name *"
+                value={newProduct.name}
+                onChange={(e) => setNewProduct(prev => ({ ...prev, name: e.target.value }))}
+                required
+                sx={{ mb: 2 }}
+              />
+              
+              <TextField
+                fullWidth
+                label="Description *"
+                multiline
+                rows={3}
+                value={newProduct.description}
+                onChange={(e) => setNewProduct(prev => ({ ...prev, description: e.target.value }))}
+                required
+                sx={{ mb: 2 }}
+              />
+              
+              <Grid container spacing={2}>
+                <Grid item xs={12} sm={6}>
+                  <TextField
+                    fullWidth
+                    label="Price (₹) *"
+                    type="number"
+                    value={newProduct.price}
+                    onChange={(e) => setNewProduct(prev => ({ ...prev, price: e.target.value }))}
+                    required
+                    InputProps={{
+                      startAdornment: <InputAdornment position="start">₹</InputAdornment>,
+                    }}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <FormControl fullWidth required>
+                    <InputLabel>Category *</InputLabel>
+                    <Select
+                      value={newProduct.category}
+                      label="Category *"
+                      onChange={(e) => setNewProduct(prev => ({ ...prev, category: e.target.value }))}
+                    >
+                      <MenuItem value="Sarees">Sarees</MenuItem>
+                      <MenuItem value="Kurtas">Kurtas</MenuItem>
+                      <MenuItem value="Dress Materials">Dress Materials</MenuItem>
+                      <MenuItem value="Accessories">Accessories</MenuItem>
+                      <MenuItem value="Jackets">Jackets</MenuItem>
+                      <MenuItem value="Home Decor">Home Decor</MenuItem>
+                    </Select>
+                  </FormControl>
+                </Grid>
+              </Grid>
+            </Box>
+          </Grid>
+
+          {/* Product Details Section */}
+          <Grid item xs={12} md={6}>
+            <Box className="hl-form-section">
+              <Typography variant="h6" component="h3" className="hl-form-section-title">
+                <Category /> Product Details
+              </Typography>
+              
+              <Grid container spacing={2}>
+                <Grid item xs={12}>
+                  <TextField
+                    fullWidth
+                    label="Materials Used"
+                    value={newProduct.materials}
+                    onChange={(e) => setNewProduct(prev => ({ ...prev, materials: e.target.value }))}
+                    sx={{ mb: 2 }}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <TextField
+                    fullWidth
+                    label="Dimensions"
+                    placeholder="e.g., 6m x 1.2m"
+                    value={newProduct.dimensions}
+                    onChange={(e) => setNewProduct(prev => ({ ...prev, dimensions: e.target.value }))}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <TextField
+                    fullWidth
+                    label="Stock Quantity *"
+                    type="number"
+                    value={newProduct.stock}
+                    onChange={(e) => setNewProduct(prev => ({ ...prev, stock: e.target.value }))}
+                    required
+                  />
+                </Grid>
+              </Grid>
+            </Box>
+          </Grid>
+
+          {/* Features Section */}
+          <Grid item xs={12}>
+            <Box className="hl-form-section">
+              <Typography variant="h6" component="h3" className="hl-form-section-title">
+                <Star /> Features & Highlights
+              </Typography>
+              
+              {newProduct.features.map((feature, index) => (
+                <Box key={index} className="hl-feature-item">
+                  <TextField
+                    fullWidth
+                    size="small"
+                    placeholder={`Feature ${index + 1}`}
+                    value={feature}
+                    onChange={(e) => handleFeatureChange(index, e.target.value)}
+                    className="hl-feature-input"
+                  />
+                  {newProduct.features.length > 1 && (
+                    <Button 
+                      size="small" 
+                      color="error"
+                      onClick={() => removeFeatureField(index)}
+                      variant="outlined"
+                    >
+                      Remove
+                    </Button>
+                  )}
+                </Box>
+              ))}
+              
+              <Button 
+                size="small" 
+                onClick={addFeatureField}
+                startIcon={<Add />}
+                sx={{ mt: 1 }}
+              >
+                Add Another Feature
+              </Button>
+            </Box>
+          </Grid>
+
+          {/* Additional Information */}
+          <Grid item xs={12}>
+            <Box className="hl-form-section">
+              <Typography variant="h6" component="h3" className="hl-form-section-title">
+                <LocalShipping /> Additional Information
+              </Typography>
+              
+              <Grid container spacing={2}>
+                <Grid item xs={12} md={6}>
+                  <TextField
+                    fullWidth
+                    label="Care Instructions"
+                    multiline
+                    rows={2}
+                    value={newProduct.careInstructions}
+                    onChange={(e) => setNewProduct(prev => ({ ...prev, careInstructions: e.target.value }))}
+                  />
+                </Grid>
+                <Grid item xs={12} md={6}>
+                  <FormControl fullWidth>
+                    <InputLabel>Delivery Time</InputLabel>
+                    <Select
+                      value={newProduct.deliveryTime}
+                      label="Delivery Time"
+                      onChange={(e) => setNewProduct(prev => ({ ...prev, deliveryTime: e.target.value }))}
+                    >
+                      <MenuItem value="3-5 days">3-5 days</MenuItem>
+                      <MenuItem value="5-7 days">5-7 days</MenuItem>
+                      <MenuItem value="7-10 days">7-10 days</MenuItem>
+                      <MenuItem value="10-14 days">10-14 days</MenuItem>
+                    </Select>
+                  </FormControl>
+                </Grid>
+              </Grid>
+            </Box>
+          </Grid>
+        </Grid>
+      </DialogContent>
+      
+      <DialogActions sx={{ p: 3, gap: 2 }}>
+        <Button 
+          onClick={() => {
+            setShowAddProduct(false);
+            resetForm();
+          }}
+          disabled={loading}
+          sx={{ borderRadius: 2, px: 3 }}
+        >
+          Cancel
+        </Button>
+        <Button 
+          variant="contained" 
+          onClick={handleAddProduct}
+          disabled={loading}
+          startIcon={loading ? <CircularProgress size={20} /> : null}
+          sx={{ 
+            borderRadius: 2, 
+            px: 4,
+            background: 'linear-gradient(135deg, #ff6b35, #ff8e53)',
+            '&:hover': {
+              background: 'linear-gradient(135deg, #ff8e53, #ffab40)'
+            }
+          }}
+        >
+          {loading ? 'Submitting...' : (editingProduct ? 'Update Creation' : 'Submit for Approval')}
+        </Button>
+      </DialogActions>
+    </Dialog>
+  );
+
   const drawer = (
     <Box className="hl-sidebar" sx={{ height: '100%', py: 2 }}>
       <Box sx={{ px: 2, mb: 3, textAlign: 'center' }}>
@@ -766,8 +1181,8 @@ const ArtisanDashboard = () => {
             height: 80,
             mx: 'auto',
             mb: 2,
-            bgcolor: 'rgba(102, 126, 234, 0.2)',
-            border: '3px solid rgba(102, 126, 234, 0.5)',
+            bgcolor: 'rgba(255, 255, 255, 0.2)',
+            border: '3px solid rgba(255, 255, 255, 0.5)',
             fontSize: '2rem',
             fontWeight: 'bold'
           }}
@@ -825,14 +1240,17 @@ const ArtisanDashboard = () => {
             setMobileOpen(false);
           }}
           sx={{
-            bgcolor: '#667eea',
+            background: 'linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1))',
+            backdropFilter: 'blur(10px)',
             borderRadius: 3,
             py: 1.5,
             fontWeight: 'bold',
+            color: 'white',
+            border: '1px solid rgba(255,255,255,0.3)',
             '&:hover': {
-              bgcolor: '#5a6fd8',
+              background: 'linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.2))',
               transform: 'translateY(-2px)',
-              boxShadow: '0 6px 20px rgba(102, 126, 234, 0.4)'
+              boxShadow: '0 6px 20px rgba(255,255,255,0.2)'
             },
             transition: 'all 0.3s ease'
           }}
@@ -852,8 +1270,8 @@ const ArtisanDashboard = () => {
           zIndex: 1300, 
           bgcolor: "white", 
           color: "text.primary",
-          boxShadow: '0 2px 10px rgba(0,0,0,0.1)',
-          background: 'linear-gradient(135deg, white 0%, #f8f9fa 100%)'
+          boxShadow: '0 2px 10px rgba(255, 107, 53, 0.1)',
+          background: 'linear-gradient(135deg, white 0%, #fff3e0 100%)'
         }}
       >
         <Toolbar>
@@ -868,11 +1286,21 @@ const ArtisanDashboard = () => {
           </IconButton>
           
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flexGrow: 1 }}>
-            <Avatar sx={{ width: 40, height: 40, bgcolor: '#667eea', display: { xs: 'none', sm: 'flex' } }}>
+            <Avatar sx={{ 
+              width: 40, 
+              height: 40, 
+              background: 'linear-gradient(135deg, #ff6b35, #ff8e53)',
+              display: { xs: 'none', sm: 'flex' } 
+            }}>
               <WorkspacePremium />
             </Avatar>
             <Box>
-              <Typography variant="h6" fontWeight="bold" color="#667eea">
+              <Typography variant="h6" fontWeight="bold" sx={{ 
+                background: 'linear-gradient(135deg, #ff6b35, #ff8e53)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text'
+              }}>
                 Global Loom Collective
               </Typography>
               <Typography variant="body2" color="text.secondary">
@@ -883,7 +1311,7 @@ const ArtisanDashboard = () => {
 
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <Tooltip title="Search Products">
-              <IconButton>
+              <IconButton sx={{ color: '#ff6b35' }}>
                 <Search />
               </IconButton>
             </Tooltip>
@@ -892,6 +1320,7 @@ const ArtisanDashboard = () => {
               <IconButton 
                 onClick={(e) => setNotificationAnchor(e.currentTarget)}
                 color={unreadNotifications.length > 0 ? 'primary' : 'default'}
+                sx={{ color: '#ff6b35' }}
               >
                 <Badge badgeContent={unreadNotifications.length} color="error">
                   <Notifications />
@@ -901,7 +1330,11 @@ const ArtisanDashboard = () => {
             
             <Tooltip title="Account">
               <IconButton onClick={(e) => setUserMenuAnchor(e.currentTarget)}>
-                <Avatar sx={{ width: 36, height: 36, bgcolor: '#667eea' }}>
+                <Avatar sx={{ 
+                  width: 36, 
+                  height: 36, 
+                  background: 'linear-gradient(135deg, #ff6b35, #ff8e53)'
+                }}>
                   {user?.name?.charAt(0)}
                 </Avatar>
               </IconButton>
@@ -961,10 +1394,10 @@ const ArtisanDashboard = () => {
           <CardContent sx={{ p: 4, position: 'relative', zIndex: 1 }}>
             <Grid container spacing={3} alignItems="center">
               <Grid item xs={12} md={8}>
-                <Typography variant="h3" gutterBottom fontWeight="bold" sx={{ textShadow: '0 2px 4px rgba(0,0,0,0.3)' }}>
+                <Typography variant="h3" component="h1" gutterBottom fontWeight="bold" sx={{ textShadow: '0 2px 4px rgba(0,0,0,0.3)' }}>
                   Welcome back, {user?.name}! 🎨
                 </Typography>
-                <Typography variant="h6" sx={{ opacity: 0.9, mb: 2, textShadow: '0 1px 2px rgba(0,0,0,0.3)' }}>
+                <Typography variant="h6" component="p" sx={{ opacity: 0.9, mb: 2, textShadow: '0 1px 2px rgba(0,0,0,0.3)' }}>
                   Your creative journey continues. Manage your handloom masterpieces and grow your business.
                 </Typography>
                 <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
@@ -1007,7 +1440,7 @@ const ArtisanDashboard = () => {
                   }}
                   sx={{ 
                     bgcolor: 'white', 
-                    color: '#667eea', 
+                    color: '#ff6b35', 
                     fontWeight: 'bold',
                     borderRadius: 3,
                     px: 4,
@@ -1033,8 +1466,8 @@ const ArtisanDashboard = () => {
             <Card>
               <CardContent sx={{ p: 3 }}>
                 <Stack direction="row" alignItems="center" spacing={2}>
-                  <Avatar sx={{ bgcolor: 'rgba(102, 126, 234, 0.1)', width: 56, height: 56 }}>
-                    <CheckCircle sx={{ color: '#667eea' }} />
+                  <Avatar sx={{ bgcolor: 'rgba(255, 107, 53, 0.1)', width: 56, height: 56 }}>
+                    <CheckCircle sx={{ color: '#ff6b35' }} />
                   </Avatar>
                   <Box>
                     <Typography className="hl-card-title">{myProducts.length}</Typography>
@@ -1065,15 +1498,15 @@ const ArtisanDashboard = () => {
             <Card>
               <CardContent sx={{ p: 3 }}>
                 <Stack direction="row" alignItems="center" spacing={2}>
-                  <Avatar sx={{ bgcolor: 'rgba(33, 150, 243, 0.1)', width: 56, height: 56 }}>
-                    <TrendingUp sx={{ color: '#2196F3' }} />
+                  <Avatar sx={{ bgcolor: 'rgba(255, 171, 64, 0.1)', width: 56, height: 56 }}>
+                    <TrendingUp sx={{ color: '#ffab40' }} />
                   </Avatar>
                   <Box>
                     <Typography className="hl-card-title">{approvalRate}%</Typography>
                     <Typography variant="body2" color="text.secondary">Approval Rate</Typography>
                   </Box>
                 </Stack>
-                <LinearProgress variant="determinate" value={approvalRate} color="info" sx={{ mt: 2, height: 6, borderRadius: 3 }} />
+                <LinearProgress variant="determinate" value={approvalRate} sx={{ mt: 2, height: 6, borderRadius: 3, bgcolor: '#ffab40', '& .MuiLinearProgress-bar': { bgcolor: '#ff8e53' } }} />
               </CardContent>
             </Card>
           </Grid>
@@ -1081,22 +1514,22 @@ const ArtisanDashboard = () => {
             <Card>
               <CardContent sx={{ p: 3 }}>
                 <Stack direction="row" alignItems="center" spacing={2}>
-                  <Avatar sx={{ bgcolor: 'rgba(156, 39, 176, 0.1)', width: 56, height: 56 }}>
-                    <AttachMoney sx={{ color: '#9C27B0' }} />
+                  <Avatar sx={{ bgcolor: 'rgba(255, 183, 77, 0.1)', width: 56, height: 56 }}>
+                    <AttachMoney sx={{ color: '#ffb74d' }} />
                   </Avatar>
                   <Box>
                     <Typography className="hl-card-title">₹{totalRevenue.toLocaleString()}</Typography>
                     <Typography variant="body2" color="text.secondary">Portfolio Value</Typography>
                   </Box>
                 </Stack>
-                <LinearProgress variant="determinate" value={65} color="secondary" sx={{ mt: 2, height: 6, borderRadius: 3 }} />
+                <LinearProgress variant="determinate" value={65} sx={{ mt: 2, height: 6, borderRadius: 3, bgcolor: '#ffb74d', '& .MuiLinearProgress-bar': { bgcolor: '#ffab40' } }} />
               </CardContent>
             </Card>
           </Grid>
         </Grid>
 
         {/* Main Content Tabs */}
-        <Card sx={{ borderRadius: 3, overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.1)' }}>
+        <Card sx={{ borderRadius: 3, overflow: 'hidden', boxShadow: '0 8px 32px rgba(255, 107, 53, 0.1)' }}>
           <CardContent sx={{ p: 0 }}>
             <Tabs 
               value={activeTab} 
@@ -1108,7 +1541,14 @@ const ArtisanDashboard = () => {
                 '& .MuiTab-root': { 
                   minHeight: 60,
                   fontWeight: 600,
-                  fontSize: '0.95rem'
+                  fontSize: '0.95rem',
+                  color: '#ff6b35'
+                },
+                '& .Mui-selected': {
+                  color: '#ff6b35 !important'
+                },
+                '& .MuiTabs-indicator': {
+                  backgroundColor: '#ff6b35'
                 }
               }}
               variant="scrollable"
@@ -1128,7 +1568,7 @@ const ArtisanDashboard = () => {
                 <Grid container spacing={3}>
                   {/* Quick Actions */}
                   <Grid item xs={12} md={8}>
-                    <Typography variant="h6" gutterBottom fontWeight="bold" sx={{ mb: 3 }}>
+                    <Typography variant="h6" component="h2" gutterBottom fontWeight="bold" sx={{ mb: 3, color: '#ff6b35' }}>
                       Quick Actions
                     </Typography>
                     <Grid container spacing={2}>
@@ -1141,10 +1581,10 @@ const ArtisanDashboard = () => {
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                               <Add sx={{ fontSize: 40 }} />
                               <Box>
-                                <Typography variant="h6" fontWeight="bold">
+                                <Typography variant="h6" component="h3" fontWeight="bold">
                                   Add New Product
                                 </Typography>
-                                <Typography variant="body2" sx={{ opacity: 0.9 }}>
+                                <Typography variant="body2" component="p" sx={{ opacity: 0.9 }}>
                                   Submit your latest creation
                                 </Typography>
                               </Box>
@@ -1153,15 +1593,15 @@ const ArtisanDashboard = () => {
                         </Card>
                       </Grid>
                       <Grid item xs={12} sm={6}>
-                        <Card className="hl-quick-action-card" sx={{ background: "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)" }} onClick={() => setActiveTab(1)}>
+                        <Card className="hl-quick-action-card" sx={{ background: "linear-gradient(135deg, #ff8e53 0%, #ffab40 100%)" }} onClick={() => setActiveTab(1)}>
                           <CardContent sx={{ p: 3, position: 'relative', zIndex: 1 }}>
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                               <Inventory sx={{ fontSize: 40 }} />
                               <Box>
-                                <Typography variant="h6" fontWeight="bold">
+                                <Typography variant="h6" component="h3" fontWeight="bold">
                                   Manage Products
                                 </Typography>
-                                <Typography variant="body2" sx={{ opacity: 0.9 }}>
+                                <Typography variant="body2" component="p" sx={{ opacity: 0.9 }}>
                                   {myProducts.length} approved items
                                 </Typography>
                               </Box>
@@ -1170,15 +1610,15 @@ const ArtisanDashboard = () => {
                         </Card>
                       </Grid>
                       <Grid item xs={12} sm={6}>
-                        <Card className="hl-quick-action-card" sx={{ background: "linear-gradient(135deg, #fc466b 0%, #3f5efb 100%)" }} onClick={() => setActiveTab(2)}>
+                        <Card className="hl-quick-action-card" sx={{ background: "linear-gradient(135deg, #ffab40 0%, #ffb74d 100%)" }} onClick={() => setActiveTab(2)}>
                           <CardContent sx={{ p: 3, position: 'relative', zIndex: 1 }}>
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                               <Pending sx={{ fontSize: 40 }} />
                               <Box>
-                                <Typography variant="h6" fontWeight="bold">
+                                <Typography variant="h6" component="h3" fontWeight="bold">
                                   Review Status
                                 </Typography>
-                                <Typography variant="body2" sx={{ opacity: 0.9 }}>
+                                <Typography variant="body2" component="p" sx={{ opacity: 0.9 }}>
                                   {myPendingProducts.length} pending
                                 </Typography>
                               </Box>
@@ -1187,15 +1627,15 @@ const ArtisanDashboard = () => {
                         </Card>
                       </Grid>
                       <Grid item xs={12} sm={6}>
-                        <Card className="hl-quick-action-card" sx={{ background: "linear-gradient(135deg, #fdbb2d 0%, #22c1c3 100%)" }} onClick={exportProducts}>
+                        <Card className="hl-quick-action-card" sx={{ background: "linear-gradient(135deg, #ffb74d 0%, #ffcc80 100%)" }} onClick={exportProducts}>
                           <CardContent sx={{ p: 3, position: 'relative', zIndex: 1 }}>
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                               <Download sx={{ fontSize: 40 }} />
                               <Box>
-                                <Typography variant="h6" fontWeight="bold">
+                                <Typography variant="h6" component="h3" fontWeight="bold">
                                   Export Data
                                 </Typography>
-                                <Typography variant="body2" sx={{ opacity: 0.9 }}>
+                                <Typography variant="body2" component="p" sx={{ opacity: 0.9 }}>
                                   Download product catalog
                                 </Typography>
                               </Box>
@@ -1208,7 +1648,7 @@ const ArtisanDashboard = () => {
                     {/* Recent Products */}
                     <Card sx={{ mt: 3 }}>
                       <CardContent>
-                        <Typography variant="h6" gutterBottom fontWeight="bold">
+                        <Typography variant="h6" component="h3" gutterBottom fontWeight="bold" sx={{ color: '#ff6b35' }}>
                           Recent Products
                         </Typography>
                         <List>
@@ -1246,22 +1686,22 @@ const ArtisanDashboard = () => {
 
                   {/* Right Sidebar - Performance */}
                   <Grid item xs={12} md={4}>
-                    <Typography variant="h6" gutterBottom fontWeight="bold">
+                    <Typography variant="h6" component="h2" gutterBottom fontWeight="bold" sx={{ color: '#ff6b35' }}>
                       Performance Overview
                     </Typography>
                     
                     <Box className="hl-performance-chart" sx={{ mb: 3 }}>
-                      <Typography variant="h6" gutterBottom fontWeight="bold">
+                      <Typography variant="h6" component="h3" gutterBottom fontWeight="bold">
                         Monthly Performance
                       </Typography>
                       <Box sx={{ mt: 2 }}>
                         {monthlySales.map((month, index) => (
                           <Box key={month.month} sx={{ mb: 2 }}>
                             <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
-                              <Typography variant="body2" fontWeight="500">
+                              <Typography variant="body2" component="span" fontWeight="500">
                                 {month.month}
                               </Typography>
-                              <Typography variant="body2" fontWeight="500">
+                              <Typography variant="body2" component="span" fontWeight="500">
                                 {month.sales} sales
                               </Typography>
                             </Box>
@@ -1284,14 +1724,14 @@ const ArtisanDashboard = () => {
 
                     <Card>
                       <CardContent>
-                        <Typography variant="h6" gutterBottom fontWeight="bold">
+                        <Typography variant="h6" component="h3" gutterBottom fontWeight="bold" sx={{ color: '#ff6b35' }}>
                           Category Distribution
                         </Typography>
                         {categoryDistribution.map((category) => (
                           <Box key={category.name} sx={{ mb: 2 }}>
                             <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
-                              <Typography variant="body2">{category.name}</Typography>
-                              <Typography variant="body2" fontWeight="bold">{category.count} items</Typography>
+                              <Typography variant="body2" component="span">{category.name}</Typography>
+                              <Typography variant="body2" component="span" fontWeight="bold">{category.count} items</Typography>
                             </Box>
                             <LinearProgress 
                               variant="determinate" 
@@ -1319,7 +1759,7 @@ const ArtisanDashboard = () => {
               <Box sx={{ px: 3 }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, flexWrap: 'wrap', gap: 2 }}>
                   <Box>
-                    <Typography variant="h6" fontWeight="bold">My Approved Products</Typography>
+                    <Typography variant="h6" component="h2" fontWeight="bold" sx={{ color: '#ff6b35' }}>My Approved Products</Typography>
                     <Typography variant="body2" color="text.secondary">
                       {filteredProducts.length} products • {approvalRate}% approval rate
                     </Typography>
@@ -1335,7 +1775,7 @@ const ArtisanDashboard = () => {
                       InputProps={{
                         startAdornment: (
                           <InputAdornment position="start">
-                            <Search />
+                            <Search sx={{ color: '#ff6b35' }} />
                           </InputAdornment>
                         ),
                       }}
@@ -1356,7 +1796,7 @@ const ArtisanDashboard = () => {
                       variant="outlined" 
                       startIcon={<Download />}
                       onClick={exportProducts}
-                      sx={{ borderRadius: 2 }}
+                      sx={{ borderRadius: 2, borderColor: '#ff6b35', color: '#ff6b35' }}
                     >
                       Export
                     </Button>
@@ -1367,7 +1807,13 @@ const ArtisanDashboard = () => {
                         resetForm();
                         setShowAddProduct(true);
                       }}
-                      sx={{ borderRadius: 2 }}
+                      sx={{ 
+                        borderRadius: 2,
+                        background: 'linear-gradient(135deg, #ff6b35, #ff8e53)',
+                        '&:hover': {
+                          background: 'linear-gradient(135deg, #ff8e53, #ffab40)'
+                        }
+                      }}
                     >
                       Add Product
                     </Button>
@@ -1388,6 +1834,12 @@ const ArtisanDashboard = () => {
                       onClick={() => {
                         resetForm();
                         setShowAddProduct(true);
+                      }}
+                      sx={{
+                        background: 'linear-gradient(135deg, #ff6b35, #ff8e53)',
+                        '&:hover': {
+                          background: 'linear-gradient(135deg, #ff8e53, #ffab40)'
+                        }
                       }}
                     >
                       Add Your First Product
@@ -1434,7 +1886,7 @@ const ArtisanDashboard = () => {
                               <Chip label={product.category} size="small" className="hl-filter-chip" />
                             </TableCell>
                             <TableCell>
-                              <Typography fontWeight="bold" color="primary.main">
+                              <Typography fontWeight="bold" sx={{ color: '#ff6b35' }}>
                                 {product.price}
                               </Typography>
                             </TableCell>
@@ -1453,6 +1905,7 @@ const ArtisanDashboard = () => {
                                   variant="outlined"
                                   startIcon={<Edit />}
                                   onClick={() => handleEditProduct(product)}
+                                  sx={{ borderColor: '#ff6b35', color: '#ff6b35' }}
                                 >
                                   Edit
                                 </Button>
@@ -1486,7 +1939,7 @@ const ArtisanDashboard = () => {
             {/* Pending Approval Tab */}
             <TabPanel value={activeTab} index={2}>
               <Box sx={{ px: 3 }}>
-                <Typography variant="h6" gutterBottom fontWeight="bold">
+                <Typography variant="h6" component="h2" gutterBottom fontWeight="bold" sx={{ color: '#ff6b35' }}>
                   Products Pending Approval ({myPendingProducts.length})
                 </Typography>
                 
@@ -1546,6 +1999,7 @@ const ArtisanDashboard = () => {
                                 variant="outlined"
                                 startIcon={<Edit />}
                                 onClick={() => handleEditProduct(product)}
+                                sx={{ borderColor: '#ff6b35', color: '#ff6b35' }}
                               >
                                 Edit
                               </Button>
@@ -1562,14 +2016,14 @@ const ArtisanDashboard = () => {
             {/* Performance Tab */}
             <TabPanel value={activeTab} index={3}>
               <Box sx={{ px: 3 }}>
-                <Typography variant="h6" gutterBottom fontWeight="bold">
+                <Typography variant="h6" component="h2" gutterBottom fontWeight="bold" sx={{ color: '#ff6b35' }}>
                   Performance Analytics
                 </Typography>
                 <Grid container spacing={3}>
                   <Grid item xs={12} md={6}>
                     <Card>
                       <CardContent>
-                        <Typography variant="h6" gutterBottom>
+                        <Typography variant="h6" component="h3" gutterBottom>
                           Sales Performance
                         </Typography>
                         {/* Add charts here */}
@@ -1579,7 +2033,7 @@ const ArtisanDashboard = () => {
                   <Grid item xs={12} md={6}>
                     <Card>
                       <CardContent>
-                        <Typography variant="h6" gutterBottom>
+                        <Typography variant="h6" component="h3" gutterBottom>
                           Approval Trends
                         </Typography>
                         {/* Add charts here */}
@@ -1593,7 +2047,7 @@ const ArtisanDashboard = () => {
             {/* Profile Tab */}
             <TabPanel value={activeTab} index={5}>
               <Box sx={{ px: 3 }}>
-                <Typography variant="h5" gutterBottom fontWeight="bold">
+                <Typography variant="h5" component="h1" gutterBottom fontWeight="bold" sx={{ color: '#ff6b35' }}>
                   My Profile
                 </Typography>
                 <Grid container spacing={3}>
@@ -1606,7 +2060,7 @@ const ArtisanDashboard = () => {
                             height: 100,
                             mx: 'auto',
                             mb: 2,
-                            bgcolor: '#667eea',
+                            background: 'linear-gradient(135deg, #ff6b35, #ff8e53)',
                             fontSize: '2.5rem'
                           }}
                         >
@@ -1618,21 +2072,28 @@ const ArtisanDashboard = () => {
                         <Typography color="text.secondary" gutterBottom>
                           {user?.email}
                         </Typography>
-                        <Chip label="Verified Artisan" color="primary" sx={{ mt: 1 }} />
+                        <Chip 
+                          label="Verified Artisan" 
+                          sx={{ 
+                            mt: 1,
+                            background: 'linear-gradient(135deg, #ff6b35, #ff8e53)',
+                            color: 'white'
+                          }} 
+                        />
                       </CardContent>
                     </Card>
                   </Grid>
                   <Grid item xs={12} md={8}>
                     <Card>
                       <CardContent>
-                        <Typography variant="h6" gutterBottom>
+                        <Typography variant="h6" component="h2" gutterBottom sx={{ color: '#ff6b35' }}>
                           Artisan Statistics
                         </Typography>
                         <Grid container spacing={3}>
                           <Grid item xs={12} sm={6}>
                             <Card variant="outlined">
                               <CardContent sx={{ textAlign: 'center' }}>
-                                <Typography variant="h4" color="primary.main">
+                                <Typography variant="h4" sx={{ color: '#ff6b35' }}>
                                   {myProducts.length}
                                 </Typography>
                                 <Typography variant="body2">
@@ -1644,7 +2105,7 @@ const ArtisanDashboard = () => {
                           <Grid item xs={12} sm={6}>
                             <Card variant="outlined">
                               <CardContent sx={{ textAlign: 'center' }}>
-                                <Typography variant="h4" color="warning.main">
+                                <Typography variant="h4" sx={{ color: '#ff8e53' }}>
                                   {myPendingProducts.length}
                                 </Typography>
                                 <Typography variant="body2">
@@ -1656,7 +2117,7 @@ const ArtisanDashboard = () => {
                           <Grid item xs={12} sm={6}>
                             <Card variant="outlined">
                               <CardContent sx={{ textAlign: 'center' }}>
-                                <Typography variant="h4" color="info.main">
+                                <Typography variant="h4" sx={{ color: '#ffab40' }}>
                                   {approvalRate}%
                                 </Typography>
                                 <Typography variant="body2">
@@ -1668,7 +2129,7 @@ const ArtisanDashboard = () => {
                           <Grid item xs={12} sm={6}>
                             <Card variant="outlined">
                               <CardContent sx={{ textAlign: 'center' }}>
-                                <Typography variant="h4" color="success.main">
+                                <Typography variant="h4" sx={{ color: '#ffb74d' }}>
                                   {totalProducts}
                                 </Typography>
                                 <Typography variant="body2">
@@ -1688,293 +2149,8 @@ const ArtisanDashboard = () => {
         </Card>
       </Box>
 
-      {/* Add/Edit Product Dialog */}
-      <Dialog 
-        open={showAddProduct} 
-        onClose={() => {
-          setShowAddProduct(false);
-          resetForm();
-        }}
-        maxWidth="md"
-        fullWidth
-        PaperProps={{ sx: { borderRadius: 3 } }}
-      >
-        <DialogTitle sx={{ pb: 1 }}>
-          <Typography variant="h4" fontWeight="bold" color="#667eea">
-            {editingProduct ? 'Edit Your Creation' : 'Add New Creation'}
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            {editingProduct ? 'Update your masterpiece details' : 'Share your handloom masterpiece with the world'}
-          </Typography>
-        </DialogTitle>
-        <DialogContent>
-          <Grid container spacing={3} sx={{ mt: 1 }}>
-            {/* Enhanced Image Upload Section */}
-            <Grid item xs={12}>
-              <Typography variant="subtitle1" gutterBottom fontWeight="bold">
-                Product Images * ({imagePreviews.length}/5)
-              </Typography>
-              <Box 
-                className={`hl-upload-area ${dragOver ? 'drag-over' : ''}`}
-                onDrop={handleDrop}
-                onDragOver={handleDragOver}
-                onDragLeave={handleDragLeave}
-                onClick={() => document.getElementById('image-upload').click()}
-              >
-                <CloudUpload sx={{ fontSize: 64, color: '#667eea', mb: 2 }} />
-                <Typography variant="h6" gutterBottom fontWeight="bold">
-                  Drag & Drop Your Images
-                </Typography>
-                <Typography variant="body2" gutterBottom color="text.secondary">
-                  or click to browse files from your computer
-                </Typography>
-                <Button 
-                  variant="contained" 
-                  component="label"
-                  startIcon={<CloudUpload />}
-                  onClick={(e) => e.stopPropagation()}
-                  sx={{ 
-                    mt: 2,
-                    bgcolor: '#667eea',
-                    borderRadius: 2,
-                    px: 3,
-                    '&:hover': {
-                      bgcolor: '#5a6fd8'
-                    }
-                  }}
-                >
-                  Choose Images
-                  <input
-                    id="image-upload"
-                    type="file"
-                    hidden
-                    multiple
-                    accept="image/*"
-                    onChange={handleImageUpload}
-                  />
-                </Button>
-                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 2 }}>
-                  Supports: JPEG, PNG, WebP • Maximum 5 images • Max 5MB each
-                </Typography>
-              </Box>
-
-              {/* Enhanced Image Previews */}
-              {imagePreviews.length > 0 && (
-                <Box sx={{ mb: 3, mt: 3 }}>
-                  <Typography variant="subtitle1" gutterBottom fontWeight="bold">
-                    Selected Images:
-                  </Typography>
-                  <Grid container spacing={2}>
-                    {imagePreviews.map((preview, index) => (
-                      <Grid item xs={6} sm={4} md={3} key={index}>
-                        <Box sx={{ position: 'relative', borderRadius: 2, overflow: 'hidden' }}>
-                          <img 
-                            src={preview} 
-                            alt={`Preview ${index + 1}`}
-                            style={{ 
-                              width: '100%', 
-                              height: 120, 
-                              objectFit: 'cover',
-                            }}
-                          />
-                          <Box 
-                            sx={{ 
-                              position: 'absolute', 
-                              top: 8, 
-                              right: 8,
-                              bgcolor: 'rgba(0,0,0,0.7)',
-                              borderRadius: '50%',
-                              width: 28,
-                              height: 28,
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              cursor: 'pointer',
-                              transition: 'all 0.3s ease',
-                              '&:hover': {
-                                bgcolor: 'rgba(244, 67, 54, 0.9)',
-                                transform: 'scale(1.1)'
-                              }
-                            }}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              removeImage(index);
-                            }}
-                          >
-                            <Typography variant="caption" sx={{ color: 'white', fontWeight: 'bold' }}>
-                              ×
-                            </Typography>
-                          </Box>
-                        </Box>
-                      </Grid>
-                    ))}
-                  </Grid>
-                </Box>
-              )}
-            </Grid>
-
-            {/* Product Form Fields */}
-            <Grid item xs={12}>
-              <TextField
-                fullWidth
-                label="Product Name *"
-                value={newProduct.name}
-                onChange={(e) => setNewProduct(prev => ({ ...prev, name: e.target.value }))}
-                required
-              />
-            </Grid>
-            <Grid item xs={12}>
-              <TextField
-                fullWidth
-                label="Description *"
-                multiline
-                rows={3}
-                value={newProduct.description}
-                onChange={(e) => setNewProduct(prev => ({ ...prev, description: e.target.value }))}
-                required
-              />
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <TextField
-                fullWidth
-                label="Price (₹) *"
-                type="number"
-                value={newProduct.price}
-                onChange={(e) => setNewProduct(prev => ({ ...prev, price: e.target.value }))}
-                required
-                InputProps={{
-                  startAdornment: <InputAdornment position="start">₹</InputAdornment>,
-                }}
-              />
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <FormControl fullWidth required>
-                <InputLabel>Category *</InputLabel>
-                <Select
-                  value={newProduct.category}
-                  label="Category *"
-                  onChange={(e) => setNewProduct(prev => ({ ...prev, category: e.target.value }))}
-                >
-                  <MenuItem value="Sarees">Sarees</MenuItem>
-                  <MenuItem value="Kurtas">Kurtas</MenuItem>
-                  <MenuItem value="Dress Materials">Dress Materials</MenuItem>
-                  <MenuItem value="Accessories">Accessories</MenuItem>
-                  <MenuItem value="Jackets">Jackets</MenuItem>
-                  <MenuItem value="Home Decor">Home Decor</MenuItem>
-                </Select>
-              </FormControl>
-            </Grid>
-            <Grid item xs={12}>
-              <Typography variant="subtitle2" gutterBottom fontWeight="bold">
-                Features & Highlights
-              </Typography>
-              {newProduct.features.map((feature, index) => (
-                <Box key={index} sx={{ display: 'flex', gap: 1, mb: 1 }}>
-                  <TextField
-                    fullWidth
-                    size="small"
-                    placeholder={`Feature ${index + 1}`}
-                    value={feature}
-                    onChange={(e) => handleFeatureChange(index, e.target.value)}
-                  />
-                  {newProduct.features.length > 1 && (
-                    <Button 
-                      size="small" 
-                      color="error"
-                      onClick={() => removeFeatureField(index)}
-                    >
-                      Remove
-                    </Button>
-                  )}
-                </Box>
-              ))}
-              <Button size="small" onClick={addFeatureField}>
-                + Add Another Feature
-              </Button>
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <TextField
-                fullWidth
-                label="Materials Used"
-                value={newProduct.materials}
-                onChange={(e) => setNewProduct(prev => ({ ...prev, materials: e.target.value }))}
-              />
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <TextField
-                fullWidth
-                label="Dimensions"
-                placeholder="e.g., 6m x 1.2m"
-                value={newProduct.dimensions}
-                onChange={(e) => setNewProduct(prev => ({ ...prev, dimensions: e.target.value }))}
-              />
-            </Grid>
-            <Grid item xs={12}>
-              <TextField
-                fullWidth
-                label="Care Instructions"
-                multiline
-                rows={2}
-                value={newProduct.careInstructions}
-                onChange={(e) => setNewProduct(prev => ({ ...prev, careInstructions: e.target.value }))}
-              />
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <TextField
-                fullWidth
-                label="Stock Quantity *"
-                type="number"
-                value={newProduct.stock}
-                onChange={(e) => setNewProduct(prev => ({ ...prev, stock: e.target.value }))}
-                required
-              />
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <FormControl fullWidth>
-                <InputLabel>Delivery Time</InputLabel>
-                <Select
-                  value={newProduct.deliveryTime}
-                  label="Delivery Time"
-                  onChange={(e) => setNewProduct(prev => ({ ...prev, deliveryTime: e.target.value }))}
-                >
-                  <MenuItem value="3-5 days">3-5 days</MenuItem>
-                  <MenuItem value="5-7 days">5-7 days</MenuItem>
-                  <MenuItem value="7-10 days">7-10 days</MenuItem>
-                  <MenuItem value="10-14 days">10-14 days</MenuItem>
-                </Select>
-              </FormControl>
-            </Grid>
-          </Grid>
-        </DialogContent>
-        <DialogActions sx={{ p: 3, gap: 2 }}>
-          <Button 
-            onClick={() => {
-              setShowAddProduct(false);
-              resetForm();
-            }}
-            disabled={loading}
-            sx={{ borderRadius: 2, px: 3 }}
-          >
-            Cancel
-          </Button>
-          <Button 
-            variant="contained" 
-            onClick={handleAddProduct}
-            disabled={loading}
-            startIcon={loading ? <CircularProgress size={20} /> : null}
-            sx={{ 
-              borderRadius: 2, 
-              px: 4,
-              bgcolor: '#667eea',
-              '&:hover': {
-                bgcolor: '#5a6fd8'
-              }
-            }}
-          >
-            {loading ? 'Submitting...' : (editingProduct ? 'Update Creation' : 'Submit for Approval')}
-          </Button>
-        </DialogActions>
-      </Dialog>
+      {/* Enhanced Product Form */}
+      <ProductForm />
 
       {/* Notifications Menu */}
       <Menu
@@ -1991,7 +2167,7 @@ const ArtisanDashboard = () => {
         }}
       >
         <MenuItem disabled sx={{ py: 1.5 }}>
-          <Typography variant="subtitle1" fontWeight="bold">
+          <Typography variant="subtitle1" fontWeight="bold" sx={{ color: '#ff6b35' }}>
             Notifications ({unreadNotifications.length})
           </Typography>
         </MenuItem>
@@ -2011,7 +2187,7 @@ const ArtisanDashboard = () => {
                 <Box sx={{ width: '100%' }}>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
                     {notification.unread && (
-                      <Box sx={{ width: 8, height: 8, bgcolor: '#667eea', borderRadius: '50%' }} />
+                      <Box sx={{ width: 8, height: 8, bgcolor: '#ff6b35', borderRadius: '50%' }} />
                     )}
                     <Typography variant="body2" fontWeight="medium">
                       {notification.title}
@@ -2042,7 +2218,7 @@ const ArtisanDashboard = () => {
         <Divider />
         <MenuItem onClick={() => setActiveTab(6)} sx={{ py: 1.5 }}>
           <ListItemIcon>
-            <Notifications fontSize="small" />
+            <Notifications fontSize="small" sx={{ color: '#ff6b35' }} />
           </ListItemIcon>
           View All Notifications
         </MenuItem>
@@ -2057,20 +2233,20 @@ const ArtisanDashboard = () => {
       >
         <MenuItem onClick={() => setUserMenuAnchor(null)}>
           <ListItemIcon>
-            <Person fontSize="small" />
+            <Person fontSize="small" sx={{ color: '#ff6b35' }} />
           </ListItemIcon>
           My Profile
         </MenuItem>
         <MenuItem onClick={() => setUserMenuAnchor(null)}>
           <ListItemIcon>
-            <Settings fontSize="small" />
+            <Settings fontSize="small" sx={{ color: '#ff6b35' }} />
           </ListItemIcon>
           Settings
         </MenuItem>
         <Divider />
         <MenuItem onClick={handleLogout}>
           <ListItemIcon>
-            <Logout fontSize="small" />
+            <Logout fontSize="small" sx={{ color: '#ff6b35' }} />
           </ListItemIcon>
           Logout
         </MenuItem>

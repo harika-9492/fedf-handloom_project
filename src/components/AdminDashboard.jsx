@@ -115,7 +115,7 @@ const styles = `
 }
 
 .hl-sidebar {
-  background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+  background: linear-gradient(180deg, #ff6b35 0%, #ff8e53 100%);
   color: white;
 }
 
@@ -131,8 +131,8 @@ const styles = `
 }
 
 .hl-sidebar-item.active {
-  background: rgba(52, 152, 219, 0.2) !important;
-  border-left: 4px solid #3498db;
+  background: rgba(255, 142, 83, 0.2) !important;
+  border-left: 4px solid #ff8e53;
 }
 
 .hl-data-table {
@@ -169,7 +169,7 @@ const styles = `
 }
 
 .hl-quick-action-card {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8e53 100%);
   color: white;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -186,7 +186,7 @@ const styles = `
 }
 
 .hl-notification-item.unread {
-  border-left-color: #3498db;
+  border-left-color: #ff8e53;
   background: #f8f9fa;
 }
 
@@ -205,7 +205,7 @@ const styles = `
 .hl-metric-value {
   font-size: 2.5rem !important;
   font-weight: 700 !important;
-  background: linear-gradient(135deg, #2c3e50, #3498db);
+  background: linear-gradient(135deg, #ff6b35, #ff8e53);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -466,7 +466,7 @@ const AdminDashboard = () => {
       <Box sx={{ px: 2, mt: 'auto', pt: 2 }}>
         <Divider sx={{ borderColor: 'rgba(255,255,255,0.2)', mb: 2 }} />
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-          <Avatar sx={{ width: 40, height: 40, bgcolor: 'primary.main' }}>
+          <Avatar sx={{ width: 40, height: 40, bgcolor: 'orange.main' }}>
             {user?.name?.charAt(0) || <Person />}
           </Avatar>
           <Box sx={{ flex: 1 }}>
@@ -483,7 +483,7 @@ const AdminDashboard = () => {
   );
 
   return (
-    <Box sx={{ display: 'flex', bgcolor: "grey.50", minHeight: "100vh" }} className="hl-admin-root">
+    <Box sx={{ display: 'flex', bgcolor: "#fff4e6", minHeight: "100vh" }} className="hl-admin-root">
       {/* Header */}
       <AppBar 
         position="fixed" 
@@ -506,11 +506,11 @@ const AdminDashboard = () => {
           </IconButton>
           
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flexGrow: 1 }}>
-            <Avatar sx={{ width: 40, height: 40, bgcolor: 'primary.main', display: { xs: 'none', sm: 'flex' } }}>
+            <Avatar sx={{ width: 40, height: 40, bgcolor: 'orange.main', display: { xs: 'none', sm: 'flex' } }}>
               {user?.name?.charAt(0) || <Person />}
             </Avatar>
             <Box>
-              <Typography variant="h6" fontWeight="bold" color="primary.main">
+              <Typography variant="h6" fontWeight="bold" color="orange.main">
                 Global Loom Collective
               </Typography>
               <Typography variant="body2" color="text.secondary">
@@ -521,7 +521,7 @@ const AdminDashboard = () => {
 
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <Tooltip title="Search">
-              <IconButton>
+              <IconButton sx={{ color: 'orange.main' }}>
                 <Search />
               </IconButton>
             </Tooltip>
@@ -529,7 +529,7 @@ const AdminDashboard = () => {
             <Tooltip title="Notifications">
               <IconButton 
                 onClick={(e) => setNotificationAnchor(e.currentTarget)}
-                color={unreadNotifications.length > 0 ? 'primary' : 'default'}
+                sx={{ color: unreadNotifications.length > 0 ? 'orange.main' : 'inherit' }}
               >
                 <Badge badgeContent={unreadNotifications.length} color="error">
                   <Notifications />
@@ -539,7 +539,7 @@ const AdminDashboard = () => {
             
             <Tooltip title="Account">
               <IconButton onClick={(e) => setUserMenuAnchor(e.currentTarget)}>
-                <Avatar sx={{ width: 32, height: 32, bgcolor: 'primary.main' }}>
+                <Avatar sx={{ width: 32, height: 32, bgcolor: 'orange.main' }}>
                   {user?.name?.charAt(0) || <Person />}
                 </Avatar>
               </IconButton>
@@ -595,7 +595,7 @@ const AdminDashboard = () => {
         className="hl-admin-main"
       >
         {/* Welcome Section */}
-        <Card sx={{ mb: 4, background: "linear-gradient(135deg, #2c3e50 0%, #3498db 100%)", color: "white" }}>
+        <Card sx={{ mb: 4, background: "linear-gradient(135deg, #ff6b35 0%, #ff8e53 50%, #f4511e 100%)", color: "white" }}>
           <CardContent sx={{ p: 4 }}>
             <Grid container alignItems="center" spacing={3}>
               <Grid item xs={12} md={8}>
@@ -626,7 +626,7 @@ const AdminDashboard = () => {
             <Card>
               <CardContent>
                 <Stack direction="row" alignItems="center" spacing={2}>
-                  <Avatar sx={{ bgcolor: 'primary.main', width: 56, height: 56 }}><Inventory /></Avatar>
+                  <Avatar sx={{ bgcolor: 'orange.main', width: 56, height: 56 }}><Inventory /></Avatar>
                   <Box>
                     <Typography className="hl-card-title">{totalProducts}</Typography>
                     <Typography variant="body2" color="text.secondary">Total Products</Typography>
@@ -668,7 +668,7 @@ const AdminDashboard = () => {
             <Card>
               <CardContent>
                 <Stack direction="row" alignItems="center" spacing={2}>
-                  <Avatar sx={{ bgcolor: 'info.main', width: 56, height: 56 }}><ShoppingCart /></Avatar>
+                  <Avatar sx={{ bgcolor: 'orange.main', width: 56, height: 56 }}><ShoppingCart /></Avatar>
                   <Box>
                     <Typography className="hl-card-title">${totalSales.toLocaleString()}</Typography>
                     <Typography variant="body2" color="text.secondary">Total Sales</Typography>
@@ -690,7 +690,12 @@ const AdminDashboard = () => {
                 px: 3, 
                 borderBottom: 1, 
                 borderColor: 'divider',
-                '& .MuiTab-root': { minHeight: 60 }
+                '& .MuiTab-root': { 
+                  minHeight: 60,
+                  color: 'text.secondary',
+                  '&.Mui-selected': { color: 'orange.main' }
+                },
+                '& .MuiTabs-indicator': { backgroundColor: 'orange.main' }
               }}
               variant="scrollable"
               scrollButtons="auto"
@@ -795,7 +800,7 @@ const AdminDashboard = () => {
                           {recentActivities.map((activity) => (
                             <ListItem key={activity.id} divider>
                               <ListItemIcon>
-                                <Avatar sx={{ width: 32, height: 32, bgcolor: 'primary.main' }}>
+                                <Avatar sx={{ width: 32, height: 32, bgcolor: 'orange.main' }}>
                                   {activity.user.charAt(0)}
                                 </Avatar>
                               </ListItemIcon>
@@ -965,7 +970,7 @@ const AdminDashboard = () => {
                                   sx={{
                                     width: 60,
                                     height: 60,
-                                    bgcolor: 'grey.200',
+                                    bgcolor: 'orange.100',
                                     borderRadius: 2,
                                     display: 'flex',
                                     alignItems: 'center',
@@ -981,7 +986,7 @@ const AdminDashboard = () => {
                                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                     />
                                   ) : (
-                                    <Inventory sx={{ color: 'grey.400' }} />
+                                    <Inventory sx={{ color: 'orange.main' }} />
                                   )}
                                 </Box>
                                 <Box>
@@ -994,14 +999,14 @@ const AdminDashboard = () => {
                             </TableCell>
                             <TableCell>
                               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                                <Avatar sx={{ width: 32, height: 32, bgcolor: 'primary.main' }}>
+                                <Avatar sx={{ width: 32, height: 32, bgcolor: 'orange.main' }}>
                                   {product.artisan?.charAt(0)}
                                 </Avatar>
                                 <Typography fontWeight="bold">{product.artisan}</Typography>
                               </Box>
                             </TableCell>
                             <TableCell>
-                              <Chip label={product.category} color="primary" size="small" className="hl-filter-chip" />
+                              <Chip label={product.category} size="small" className="hl-filter-chip" sx={{ bgcolor: 'orange.100', color: 'orange.800', border: '1px solid', borderColor: 'orange.200' }} />
                             </TableCell>
                             <TableCell>
                               <Typography fontWeight="bold" color="primary.main">
@@ -1033,9 +1038,9 @@ const AdminDashboard = () => {
                                 </Tooltip>
                                 <Tooltip title="View Details">
                                   <IconButton 
-                                    color="primary" 
                                     onClick={() => handleViewProductDetails(product)}
                                     size="small"
+                                    sx={{ color: 'orange.main' }}
                                   >
                                     <Visibility />
                                   </IconButton>
@@ -1055,7 +1060,12 @@ const AdminDashboard = () => {
                       count={pageCount} 
                       page={page} 
                       onChange={(e, value) => setPage(value)}
-                      color="primary"
+                      sx={{
+                        '& .MuiPaginationItem-root.Mui-selected': {
+                          bgcolor: 'orange.main',
+                          color: 'white'
+                        }
+                      }}
                     />
                   </Box>
                 )}
@@ -1135,7 +1145,7 @@ const AdminDashboard = () => {
                                   sx={{
                                     width: 50,
                                     height: 50,
-                                    bgcolor: 'grey.200',
+                                    bgcolor: 'orange.100',
                                     borderRadius: 2,
                                     display: 'flex',
                                     alignItems: 'center',
@@ -1151,7 +1161,7 @@ const AdminDashboard = () => {
                                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                     />
                                   ) : (
-                                    <Inventory sx={{ color: 'grey.400' }} />
+                                    <Inventory sx={{ color: 'orange.main' }} />
                                   )}
                                 </Box>
                                 <Box>
@@ -1164,17 +1174,17 @@ const AdminDashboard = () => {
                             </TableCell>
                             <TableCell>
                               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                                <Avatar sx={{ width: 32, height: 32, bgcolor: 'primary.main' }}>
+                                <Avatar sx={{ width: 32, height: 32, bgcolor: 'orange.main' }}>
                                   {product.artisan?.charAt(0)}
                                 </Avatar>
                                 <Typography>{product.artisan}</Typography>
                               </Box>
                             </TableCell>
                             <TableCell>
-                              <Chip label={product.category} size="small" className="hl-filter-chip" />
+                              <Chip label={product.category} size="small" className="hl-filter-chip" sx={{ bgcolor: 'orange.100', color: 'orange.800', border: '1px solid', borderColor: 'orange.200' }} />
                             </TableCell>
                             <TableCell>
-                              <Typography fontWeight="bold" color="primary.main">
+                              <Typography fontWeight="bold" color="orange.main">
                                 {product.price}
                               </Typography>
                             </TableCell>
@@ -1191,7 +1201,7 @@ const AdminDashboard = () => {
                             <TableCell>
                               <Box className="hl-action-buttons">
                                 <Tooltip title="Edit">
-                                  <IconButton size="small" color="primary">
+                                  <IconButton size="small" sx={{ color: 'orange.main' }}>
                                     <Edit />
                                   </IconButton>
                                 </Tooltip>
@@ -1316,7 +1326,7 @@ const AdminDashboard = () => {
                 <Typography variant="h4" gutterBottom fontWeight="bold">
                   {selectedProductForView.name}
                 </Typography>
-                <Typography variant="h5" color="primary.main" gutterBottom fontWeight="bold">
+                <Typography variant="h5" color="orange.main" gutterBottom fontWeight="bold">
                   {selectedProductForView.price}
                 </Typography>
                 <Typography variant="body1" paragraph color="text.secondary">
@@ -1328,7 +1338,7 @@ const AdminDashboard = () => {
                     <Typography variant="subtitle2" color="text.secondary">
                       Category
                     </Typography>
-                    <Chip label={selectedProductForView.category} color="primary" />
+                    <Chip label={selectedProductForView.category} sx={{ bgcolor: 'orange.100', color: 'orange.800', border: '1px solid', borderColor: 'orange.200' }} />
                   </Grid>
                   <Grid item xs={6}>
                     <Typography variant="subtitle2" color="text.secondary">
