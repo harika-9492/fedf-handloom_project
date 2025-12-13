@@ -439,6 +439,25 @@ const Login = () => {
                       </Grow>
                     </form>
 
+                    {/* Sample Credentials */}
+                    <Box sx={{ mt: 3, p: 2, bgcolor: "rgba(255,107,53,0.05)", borderRadius: 2 }}>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 600, color: "#ff6b35", mb: 1.5 }}>
+                        Sample Accounts:
+                      </Typography>
+                      <Typography variant="caption" sx={{ display: "block", mb: 0.5 }}>
+                        <strong>Admin:</strong> admin@example.com / admin123
+                      </Typography>
+                      <Typography variant="caption" sx={{ display: "block", mb: 0.5 }}>
+                        <strong>Artisan:</strong> artisan@example.com / password
+                      </Typography>
+                      <Typography variant="caption" sx={{ display: "block", mb: 0.5 }}>
+                        <strong>Buyer:</strong> buyer@example.com / password
+                      </Typography>
+                      <Typography variant="caption" sx={{ display: "block" }}>
+                        <strong>Marketing:</strong> marketing@example.com / password
+                      </Typography>
+                    </Box>
+
                     <Divider sx={{ my: 3, borderColor: "rgba(255,107,53,0.2)" }}>
                       <Typography variant="caption" sx={{ color: "text.secondary", px: 1 }}>
                         New to the collective?
